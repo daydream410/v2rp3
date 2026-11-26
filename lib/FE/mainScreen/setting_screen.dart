@@ -605,7 +605,7 @@ class _SettingScreenState extends State<SettingScreen> {
           ),
           const Spacer(),
           Text(
-            '1.4.2',
+            '1.4.4',
             style: TextStyle(
               fontSize: isTablet ? 15 : 14,
               fontWeight: FontWeight.bold,

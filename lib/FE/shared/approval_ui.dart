@@ -344,7 +344,7 @@ List<ApprovalInfoField> approvalSppbjItemFields(dynamic item) {
     ApprovalInfoField(
         'Item Account No', item['itemcoa']?.toString() ?? ''),
     ApprovalInfoField(
-        'Item/ Account Name', approvalAccountName(item)),
+        'Item/ Account Name', item['itemname']?.toString() ?? ''),
     ApprovalInfoField('Remark SPPBJ', item['ket']?.toString() ?? ''),
     ApprovalInfoField('Unit', item['unit']?.toString() ?? ''),
     ApprovalInfoField('Qty', item['qty']?.toString() ?? ''),

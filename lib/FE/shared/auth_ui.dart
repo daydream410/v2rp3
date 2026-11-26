@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:v2rp3/BE/approval_notif_controller.dart';
@@ -378,8 +379,7 @@ class AuthLoginShell extends StatelessWidget {
     return AuthHeroShell(
       step: AuthStep.login,
       title: 'Welcome Aboard',
-      subtitle: 'Vessel Vindo Resource Planning',
-      showDecorPills: true,
+      subtitle: 'Vindo Vessel Resource Planing',
       child: form,
     );
   }
@@ -2253,6 +2253,146 @@ class AuthRoleLoadingSkeleton extends StatelessWidget {
           ],
         ),
       ],
+    );
+  }
+}
+
+/// Full-screen blocking overlay while a company session is being prepared.
+class AuthCompanyPreparingOverlay extends StatelessWidget {
+  final String? companyName;
+
+  const AuthCompanyPreparingOverlay({
+    super.key,
+    this.companyName,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final name = companyName?.trim();
+    final hasName = name != null && name.isNotEmpty;
+
+    return Positioned.fill(
+      child: AbsorbPointer(
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                child: ColoredBox(
+                  color: AuthMaritimeTheme.overlayDeep.withOpacity(0.72),
+                ),
+              ),
+            ),
+            Center(
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0, end: 1),
+                duration: const Duration(milliseconds: 240),
+                curve: Curves.easeOutCubic,
+                builder: (context, t, child) {
+                  return Opacity(
+                    opacity: t,
+                    child: Transform.translate(
+                      offset: Offset(0, 10 * (1 - t)),
+                      child: child,
+                    ),
+                  );
+                },
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 320),
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 28),
+                    padding: const EdgeInsets.fromLTRB(22, 26, 22, 22),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(22),
+                      border: Border.all(
+                        color: Colors.white.withOpacity(0.16),
+                      ),
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          Colors.white.withOpacity(0.16),
+                          Colors.white.withOpacity(0.08),
+                        ],
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.28),
+                          blurRadius: 24,
+                          offset: const Offset(0, 12),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SizedBox(
+                          width: 52,
+                          height: 52,
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              Container(
+                                width: 52,
+                                height: 52,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: ApprovalMenuTheme.primary
+                                      .withOpacity(0.16),
+                                  border: Border.all(
+                                    color: ApprovalMenuTheme.primary
+                                        .withOpacity(0.35),
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                width: 36,
+                                height: 36,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 3.2,
+                                  color: ApprovalMenuTheme.primary,
+                                  backgroundColor:
+                                      Colors.white.withOpacity(0.12),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 18),
+                        Text(
+                          hasName ? name! : 'Preparing your company',
+                          textAlign: TextAlign.center,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            height: 1.3,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          hasName
+                              ? 'Setting up session and approvals'
+                              : 'Please wait a moment',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 13,
+                            height: 1.35,
+                            fontWeight: FontWeight.w500,
+                            color: Colors.white.withOpacity(0.7),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

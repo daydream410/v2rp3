@@ -274,75 +274,10 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
             ],
           ),
         ),
-        if (_isLoading) ...[
-          const Positioned.fill(
-            child: ModalBarrier(
-              dismissible: false,
-              color: Color(0x99071325),
-            ),
+        if (_isLoading)
+          AuthCompanyPreparingOverlay(
+            companyName: _selectedCompanyName,
           ),
-          Positioned.fill(
-            child: Center(
-              child: Container(
-                constraints: const BoxConstraints(maxWidth: 300),
-                margin: const EdgeInsets.symmetric(horizontal: 32),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(18),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Colors.black26,
-                      blurRadius: 24,
-                      offset: Offset(0, 10),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    CircularProgressIndicator(
-                      color: HexColor('#F4A62A'),
-                    ),
-                    const SizedBox(height: 18),
-                    const Text(
-                      'Preparing your company',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF071325),
-                      ),
-                    ),
-                    if (_selectedCompanyName?.trim().isNotEmpty == true) ...[
-                      const SizedBox(height: 6),
-                      Text(
-                        _selectedCompanyName!,
-                        textAlign: TextAlign.center,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: Colors.grey.shade600,
-                        ),
-                      ),
-                    ],
-                    const SizedBox(height: 8),
-                    Text(
-                      'Setting up your session and approval data...',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.grey.shade500,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
       ],
     );
   }
